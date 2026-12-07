@@ -1255,8 +1255,10 @@ case "aboutEditorial":
           </div>
 
 
-          { /* SVOJSTVA panel premešten ispod Media Library */ }
-          <div className="right-panel">
+          </div>
+        </aside>
+
+        <aside className="right-panel">
           <div className="inspector-heading">
             <div>
               <span className="panel-kicker">SVOJSTVA</span>
@@ -1505,7 +1507,6 @@ case "aboutEditorial":
               </div>
             </div>
           )}
-          </div>
         </aside>
 
         <main className="canvas-area">

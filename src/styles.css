@@ -18,3 +18,11 @@
 .site-nav nav{display:flex;align-items:center;gap:14px}.site-nav-link{border:0;background:transparent;color:#73796f;font-size:10px;padding:5px 0}.site-nav-link:hover{color:#3730a3;text-decoration:underline}
 
 .canvas-element{margin:16px auto;max-width:680px;padding:10px 14px;border:1px solid transparent;border-radius:8px;cursor:pointer}.canvas-element.active{border-color:#7378d5;background:#ffffff80;box-shadow:0 0 0 2px #7378d522}.canvas-element h2{font:700 clamp(22px,3vw,34px)/1.2 Manrope;color:var(--ink);margin:8px auto}.canvas-element p{margin:8px auto}.canvas-element>button{border:0;border-radius:22px;background:var(--ink);color:white;padding:11px 18px;font-size:11px}.canvas-element a{color:var(--ink);text-decoration:underline;font-size:12px}.element-image{min-height:110px;border:1px dashed #aeb4d9;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;color:#7378d5;font-size:11px}.element-image img{max-width:100%;max-height:320px;object-fit:contain}.element-help{grid-column:1/-1}
+
+
+/* Canvas element drag-and-drop ordering */
+.canvas-element{position:relative;padding-left:34px;cursor:grab;user-select:none;transition:opacity .15s,border-color .15s,background .15s}
+.canvas-element:active{cursor:grabbing}
+.canvas-element .element-drag-handle{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;color:#9298b8;opacity:.65}
+.canvas-element:hover .element-drag-handle,.canvas-element.active .element-drag-handle{opacity:1;color:#3730a3}
+.canvas-element.dragging{opacity:.35;border:1px dashed #7378d5;background:#eef0ff}

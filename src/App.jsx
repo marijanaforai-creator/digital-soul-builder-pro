@@ -1255,6 +1255,112 @@ case "aboutEditorial":
           </div>
         </aside>
 
+        <main className="canvas-area">
+          <div className="canvas-toolbar">
+            <div className="breadcrumb">
+              <span>{project.name}</span>
+              <span>/</span>
+              <strong>{activePage?.title || "Stranica"}</strong>
+              <span className="draft-tag">{editingMode ? "UREĐIVANJE" : "PREGLED"}</span>
+            </div>
+
+            <div className="device-switch">
+              <button
+                type="button"
+                className={device === "desktop" ? "active" : ""}
+                onClick={() => setDevice("desktop")}
+                title="Desktop"
+              >
+                <Monitor size={15} />
+              </button>
+              <button
+                type="button"
+                className={device === "tablet" ? "active" : ""}
+                onClick={() => setDevice("tablet")}
+                title="Tablet"
+              >
+                <Tablet size={15} />
+              </button>
+              <button
+                type="button"
+                className={device === "mobile" ? "active" : ""}
+                onClick={() => setDevice("mobile")}
+                title="Telefon"
+              >
+                <Smartphone size={15} />
+              </button>
+            </div>
+
+            <button type="button" className="preview-button" onClick={() => setEditingMode((v) => !v)}>
+              {editingMode ? (
+                <>
+                  <Eye size={14} /> Preview
+                </>
+              ) : (
+                <>
+                  <Pencil size={14} /> Uredi
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="preview-stage">
+            <div className={`website-preview ${device} ${editingMode ? "editing" : "preview-only"}`}>
+              {(activePage?.blocks || []).length === 0 ? (
+                <div className="empty-canvas-state">
+                  <h3>Stranica je prazna</h3>
+                  <p>Dodaj blok iz kartice „Blokovi“ na levoj strani.</p>
+                  <button type="button" className="button button-primary" onClick={() => addBlockToPage("hero")}>
+                    <Plus size={15} /> Dodaj Hero blok
+                  </button>
+                </div>
+              ) : (
+                activePage.blocks.map((block, index) => {
+                  const isSelected = editingMode && selectedBlockId === block.id;
+                  return (
+                    <div
+                      key={block.id}
+                      className={`canvas-block-wrapper ${isSelected ? "is-selected" : ""}`}
+                      onClick={() => {
+                        if (editingMode) setSelectedBlockId(block.id);
+                      }}
+                    >
+                      {editingMode && (
+                        <div className="block-floating-bar" onClick={(e) => e.stopPropagation()}>
+                          <span className="block-badge">{block.label}</span>
+                          <button
+                            type="button"
+                            disabled={index === 0}
+                            onClick={() => moveBlock(block.id, -1)}
+                            title="Pomeri gore"
+                          >
+                            <ArrowUp size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={index === activePage.blocks.length - 1}
+                            onClick={() => moveBlock(block.id, 1)}
+                            title="Pomeri dole"
+                          >
+                            <ArrowDown size={13} />
+                          </button>
+                          <button type="button" onClick={() => duplicateBlock(block.id)} title="Dupliraj">
+                            <Copy size={13} />
+                          </button>
+                          <button type="button" onClick={() => deleteBlock(block.id)} title="Obriši blok">
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      )}
+                      {renderBlockContent(block)}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </main>
+
         <aside className="right-panel">
           <div className="inspector-heading">
             <div>
@@ -1370,21 +1476,13 @@ case "aboutEditorial":
                   value={selectedBlock.style.fontFamily}
                   onChange={(e) => updateSelectedBlockStyle("fontFamily", e.target.value)}
                 >
-                  <option value='"DM Sans", sans-serif'>DM Sans</option>
-                  <option value='"Playfair Display", Georgia, serif'>Playfair Display</option>
                   <option value="'DM Sans', sans-serif">DM Sans</option>
-<option value="'Playfair Display', Georgia, serif">Playfair Display</option>
-<option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
-<option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-<option value="Georgia, serif">Georgia</option>
+                  <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+                  <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
                   <option value="Georgia, serif">Georgia</option>
                 </select>
               </div>
-              <option value="'DM Sans', sans-serif">DM Sans</option>
-<option value="'Playfair Display', Georgia, serif">Playfair Display</option>
-<option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
-<option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-<option value="Georgia, serif">Georgia</option>
 
               <div className="prop-row-2">
                 <div className="prop-group">
@@ -1505,112 +1603,6 @@ case "aboutEditorial":
             </div>
           )}
         </aside>
-
-        <main className="canvas-area">
-          <div className="canvas-toolbar">
-            <div className="breadcrumb">
-              <span>{project.name}</span>
-              <span>/</span>
-              <strong>{activePage?.title || "Stranica"}</strong>
-              <span className="draft-tag">{editingMode ? "UREĐIVANJE" : "PREGLED"}</span>
-            </div>
-
-            <div className="device-switch">
-              <button
-                type="button"
-                className={device === "desktop" ? "active" : ""}
-                onClick={() => setDevice("desktop")}
-                title="Desktop"
-              >
-                <Monitor size={15} />
-              </button>
-              <button
-                type="button"
-                className={device === "tablet" ? "active" : ""}
-                onClick={() => setDevice("tablet")}
-                title="Tablet"
-              >
-                <Tablet size={15} />
-              </button>
-              <button
-                type="button"
-                className={device === "mobile" ? "active" : ""}
-                onClick={() => setDevice("mobile")}
-                title="Telefon"
-              >
-                <Smartphone size={15} />
-              </button>
-            </div>
-
-            <button type="button" className="preview-button" onClick={() => setEditingMode((v) => !v)}>
-              {editingMode ? (
-                <>
-                  <Eye size={14} /> Preview
-                </>
-              ) : (
-                <>
-                  <Pencil size={14} /> Uredi
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="preview-stage">
-            <div className={`website-preview ${device} ${editingMode ? "editing" : "preview-only"}`}>
-              {(activePage?.blocks || []).length === 0 ? (
-                <div className="empty-canvas-state">
-                  <h3>Stranica je prazna</h3>
-                  <p>Dodaj blok iz kartice „Blokovi“ na levoj strani.</p>
-                  <button type="button" className="button button-primary" onClick={() => addBlockToPage("hero")}>
-                    <Plus size={15} /> Dodaj Hero blok
-                  </button>
-                </div>
-              ) : (
-                activePage.blocks.map((block, index) => {
-                  const isSelected = editingMode && selectedBlockId === block.id;
-                  return (
-                    <div
-                      key={block.id}
-                      className={`canvas-block-wrapper ${isSelected ? "is-selected" : ""}`}
-                      onClick={() => {
-                        if (editingMode) setSelectedBlockId(block.id);
-                      }}
-                    >
-                      {editingMode && (
-                        <div className="block-floating-bar" onClick={(e) => e.stopPropagation()}>
-                          <span className="block-badge">{block.label}</span>
-                          <button
-                            type="button"
-                            disabled={index === 0}
-                            onClick={() => moveBlock(block.id, -1)}
-                            title="Pomeri gore"
-                          >
-                            <ArrowUp size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={index === activePage.blocks.length - 1}
-                            onClick={() => moveBlock(block.id, 1)}
-                            title="Pomeri dole"
-                          >
-                            <ArrowDown size={13} />
-                          </button>
-                          <button type="button" onClick={() => duplicateBlock(block.id)} title="Dupliraj">
-                            <Copy size={13} />
-                          </button>
-                          <button type="button" onClick={() => deleteBlock(block.id)} title="Obriši blok">
-                            <Trash2 size={13} />
-                          </button>
-                        </div>
-                      )}
-                      {renderBlockContent(block)}
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </main>
 
 
 

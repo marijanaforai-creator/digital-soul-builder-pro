@@ -169,6 +169,7 @@ export default function App() {
 
   const mediaInputRef = useRef(null);
   const importInputRef = useRef(null);
+  
   const hasHydratedRef = useRef(false);
 
   const activePage = useMemo(() => {
@@ -1221,6 +1222,7 @@ case "aboutEditorial":
           )}
 
           <div className="panel-section">
+
             <div className="section-title">MEDIA LIBRARY</div>
             <div className="upload-card">
               <div className="upload-icon">
@@ -1358,7 +1360,8 @@ case "aboutEditorial":
             </div>
           </div>
         </main>
-const [isPreview, setIsPreview] = useState(false);
+
+
         <aside className="right-panel">
           <div className="inspector-heading">
             <div>

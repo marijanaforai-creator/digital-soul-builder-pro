@@ -1253,9 +1253,6 @@ case "aboutEditorial":
               </div>
             )}
           </div>
-
-
-          </div>
         </aside>
 
         <aside className="right-panel">

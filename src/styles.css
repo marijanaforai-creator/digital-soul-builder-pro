@@ -26,3 +26,108 @@
 .canvas-element .element-drag-handle{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;align-items:center;color:#9298b8;opacity:.65}
 .canvas-element:hover .element-drag-handle,.canvas-element.active .element-drag-handle{opacity:1;color:#3730a3}
 .canvas-element.dragging{opacity:.35;border:1px dashed #7378d5;background:#eef0ff}
+
+
+/* Digital Soul premium editor theme — visual-only overrides */
+:root{
+  --line:#e7ded8;
+  --sage:#b99a68;
+  --muted:#92858d;
+  --ds-plum:#171020;
+  --ds-plum-soft:#24152f;
+  --ds-lilac:#b58be8;
+  --ds-gold:#c6a46b;
+  --ds-cream:#f5f0e7;
+  --ds-ink:#302438;
+}
+body,.app{background:var(--ds-cream);color:var(--ds-ink)}
+.topbar{
+  background:linear-gradient(105deg,#120d1b 0%,#21132e 68%,#2b1738 100%);
+  border-bottom:1px solid #493451;color:#f7f0e8;
+}
+.brand .mark{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid #d5b77d;background:linear-gradient(145deg,#f5e7ce,#c5a36c);
+  color:#35243a;box-shadow:0 0 0 3px #ffffff0b,inset 0 0 0 2px #fff8;
+  font:700 13px Georgia,serif;
+}
+.brand strong{color:#f5ecdf;letter-spacing:1.5px;font-size:10px}
+.brand em{color:#d7b77e}
+.brand>i,.actions>i{background:#ffffff26}
+.brand button,.actions button,.editorbar button{color:#e5d9e9}
+.saved{color:#d8cbdc}
+.saved i.ok{background:#d6b779}
+.actions button{transition:background .18s,border-color .18s,transform .18s}
+.actions button:hover{background:#ffffff16}
+.actions .save{border:1px solid #80658a;background:#ffffff0d;color:#f7ecdc}
+.actions .publish{background:linear-gradient(135deg,#a77bd4,#70439c);color:#fff;box-shadow:0 5px 16px #09051055}
+.actions .publish:hover{background:linear-gradient(135deg,#bd91e9,#8050ad)}
+.workspace{background:var(--ds-cream)}
+.rail{
+  background:#171020;border-right:1px solid #39283f;color:#eee3f0;
+}
+.rail>small,.eyebrow,.panel-heading small,.prop-head small{color:#a995ae}
+.rail>button{color:#cbbdce;border-radius:9px;transition:background .18s,color .18s}
+.rail>button:hover{background:#ffffff0d;color:#fff}
+.rail>button.active{background:linear-gradient(100deg,#4b2d60,#30203e);color:#f2d9a8;box-shadow:inset 3px 0 #bd91e9}
+.rail>button b{background:#3b2b49;color:#e2c8f4}
+.rail footer{border-color:#44334a;color:#b5a5ba}
+.library,.properties{background:#faf7f1;border-color:#e5d9d0}
+.panel-heading h2,.prop-head h2{color:#34243b}
+.panel-heading .square{border-color:#dfd2c8;background:#fffdf9;color:#81599b}
+.muted{color:#8d818b}
+.page-row{color:#766b76}
+.page-row.selected{background:#fff;border-color:#d8c4e3;color:#714a8d;box-shadow:0 4px 14px #3924420b}
+.page-row small{color:#a69aa3}
+.outline{border-color:#d8c7b4;color:#826746;background:#fffaf2}
+.layer-row{color:#786b7b}
+.layer-row.selected{background:#f0e7f3;color:#68417e}
+.add-menu,.palette-list{border-color:#e7ddd5;background:#fffdf9}
+.add-menu button{background:#fffdf9;color:#5d4d61}
+.element-tile{border-color:#e6d9cf;background:#fffdf9;color:#79588c;transition:transform .18s,box-shadow .18s,border-color .18s}
+.element-tile:hover{transform:translateY(-2px);border-color:#c4a6d4;box-shadow:0 8px 20px #2c17320e}
+.palette-row{color:#66566b}
+.palette-row.selected{background:#fff;border-color:#d9c5e4}
+.field{color:#786b79}
+.field input,.field textarea,.field select{border-color:#e3d7ce;background:#fffdf9;color:#403347}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#a77bc2;box-shadow:0 0 0 3px #a77bc21a}
+.coming{border-color:#e5d9d0;background:#fffdf9;color:#806a8c}
+.coming h3{color:#46324f}
+.coming p{color:#8b7d8c}
+.coming span{background:#f2e9dc;color:#8c704c}
+.editor{background:#eee8f0}
+.editorbar{background:#faf7f1;border-color:#e5d9d0;color:#938591}
+.editorbar b{color:#4b3653}
+.editorbar>div{background:#eee6ee}
+.editorbar button{color:#79677e}
+.editorbar button.active{background:#fff;color:#78518e;box-shadow:0 2px 8px #2c17320e}
+.stage{background:radial-gradient(ellipse at 50% 0%,#f5eff8 0%,#eee8f0 70%)}
+.canvas{box-shadow:0 12px 38px #24142b18}
+.canvas-foot{background:#faf7f1;border-color:#e5d9d0;color:#988b96}
+.prop-head{color:#3f2d47}
+.tabs{border-color:#e7ddd5}
+.tabs button{color:#9b8d9b}
+.tabs button.active{color:#76508d;border-color:#a77bc2}
+.prop-body{color:#594a5e}
+.selected{background:#f4edf4;border-color:#e5d8e9;color:#77528a}
+.selected b{color:#493552}
+.selected small{color:#97879c}
+.tones button{border-color:#e8ddd5;background:#fffdf9;color:#766b76}
+.tones button.active{border-color:#b48acb;background:#f5edf8}
+.tones i.sage{background:#d7c3e4}
+.tones i.dark{background:#21152a}
+.prop-foot{border-color:#e7ddd5;color:#988b96}
+.prop-foot b{color:#76508d}
+.toast{background:#281832;color:#f8eddf;border:1px solid #5a4166;box-shadow:0 10px 28px #160d1c33}
+.page-tools button{color:#8b778f}
+.page-tools button:hover{background:#f0e7f3;color:#704b85}
+.layer-row button{border-radius:6px}
+.layer-row button:hover{background:#f0e7f3;color:#704b85}
+.palette-toggle{border-color:#e6d9cf;background:#fffdf9;color:#59465f}
+.palette-toggle span{color:#9b7a55}
+.layout-options button,.text-format button{border-color:#e6d9cf;background:#fffdf9;color:#6e5d73}
+.layout-options button.active,.text-format button.active{border-color:#b58acb;background:#f4ebf7;color:#704b85}
+.delete-action,.danger-action{border-radius:8px!important}
+@media(max-width:950px){
+  .properties{background:#faf7f1;box-shadow:-10px 0 30px #21132e20}
+}

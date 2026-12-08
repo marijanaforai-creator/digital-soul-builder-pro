@@ -131,3 +131,80 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 @media(max-width:950px){
   .properties{background:#faf7f1;box-shadow:-10px 0 30px #21132e20}
 }
+
+
+/* Digital Soul — refined page and section controls (visual only) */
+.library .panel-heading .square{
+  width:34px;height:34px;border:1px solid #d8c3a0;border-radius:10px;
+  background:linear-gradient(145deg,#fffdf8,#f2e7d8);color:#765338;
+  box-shadow:0 3px 9px #3a26300b;transition:all .18s ease;
+}
+.library .panel-heading .square:hover{
+  background:#ead8bc;border-color:#c6a46b;transform:translateY(-1px);
+}
+.library .outline{
+  min-height:36px;border:1px solid #ddc9ad;border-radius:9px;
+  background:linear-gradient(120deg,#fffdf8,#f8f0e5);color:#765638;
+  font-weight:650;letter-spacing:.1px;box-shadow:0 2px 7px #39244208;
+  transition:all .18s ease;
+}
+.library .outline:hover:not(:disabled){
+  border-color:#c6a46b;background:#f1e4d1;color:#563b29;
+  box-shadow:0 5px 13px #39244212;transform:translateY(-1px);
+}
+.library .outline:disabled{opacity:.48;cursor:not-allowed}
+.library .page-item{
+  padding:3px;border:1px solid transparent;border-radius:11px;
+  transition:background .18s,border-color .18s;
+}
+.library .page-item:has(.page-row.selected){
+  background:#fffdf9;border-color:#e6d8c9;box-shadow:0 4px 13px #39244209;
+}
+.library .page-row{
+  min-height:43px;border-radius:8px;padding:8px 9px;
+}
+.library .page-row.selected{
+  background:#f7eff7;border-color:#e3d2e8;color:#704b82;
+}
+.library .page-tools{
+  gap:7px;padding:3px 5px 4px 31px;
+}
+.library .page-tools button,
+.library .layer-row>button:not(.layer-select){
+  min-height:25px;padding:4px 9px;border:1px solid #e8ddd2;
+  border-radius:7px;background:#fffaf4;color:#80664d;
+  font-size:9px;font-weight:600;transition:all .16s ease;
+}
+.library .page-tools button:hover,
+.library .layer-row>button:not(.layer-select):hover{
+  border-color:#c6a46b;background:#f3e7d5;color:#63472e;
+}
+.library .page-tools button[title*="Obriši"]{
+  color:#a15d61;border-color:#ead8d5;background:#fff9f7;
+}
+.library .page-tools button[title*="Obriši"]:hover{
+  border-color:#d6a5a2;background:#f8e9e6;color:#873e43;
+}
+.library .layer-row{
+  min-height:38px;display:flex;align-items:center;gap:5px;
+  padding:3px 4px;border:1px solid transparent;border-radius:9px;
+  background:transparent;margin:4px 0;
+}
+.library .layer-row.selected{
+  background:#f3ebf3;border-color:#e3d4e5;color:#69477a;
+}
+.library .layer-row .layer-select{
+  flex:1;min-width:0;min-height:30px;display:flex;align-items:center;gap:7px;
+  padding:5px 6px;border:0;border-radius:7px;background:transparent;
+  color:inherit;font-size:10px;text-align:left;
+}
+.library .layer-row .layer-select:hover{background:#ffffffa8}
+.library .layer-row .layer-select small{margin-left:auto;color:#a18d9f}
+.library .layer-row>button:not(.layer-select){
+  flex:0 0 auto;min-height:24px;padding:3px 7px;
+}
+.library .layer-row>button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:650px){
+  .library .page-tools{padding-left:27px}
+  .library .layer-row{flex-wrap:wrap}
+}

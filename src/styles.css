@@ -253,3 +253,17 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 .template-faq summary:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--accent,#8b4560)}
 .template-faq details[open] summary:after{content:'−'}
 .template-faq details p{margin:0;padding:0 34px 20px 0;line-height:1.7;color:#716a70}
+
+
+/* Vizuelni urednik galerije */
+.gallery-editor{display:grid;gap:11px;margin:14px 0 18px}
+.gallery-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#493552}
+.gallery-editor-head button{display:inline-flex;align-items:center;gap:5px;border:1px solid #ddc9ad;border-radius:8px;background:#fffaf2;color:#765638;padding:7px 9px;font-size:10px;font-weight:650}
+.gallery-item-editor{border:1px solid #e6d9cf;border-radius:10px;background:#fffdf9;padding:10px;margin:0 0 2px}
+.gallery-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#6d4e7d;font-size:10px}
+.gallery-item-top>div{display:flex;gap:4px}
+.gallery-item-top button{min-width:25px;border:1px solid #e6d9cf;border-radius:6px;background:#fff;color:#6e5d73;padding:4px 6px;font-size:10px}
+.gallery-item-top button:disabled{opacity:.35;cursor:not-allowed}
+.gallery-item-top button.gallery-remove{color:#a15d61;background:#fff9f7;border-color:#ead8d5;padding:4px 7px}
+.gallery-item-editor .field{margin:8px 0}
+.gallery-item-editor .field input{font-size:10px}

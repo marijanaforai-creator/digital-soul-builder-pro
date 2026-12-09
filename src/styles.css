@@ -372,31 +372,28 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 @media(max-width:600px){.coupon-preview-overlay{padding:10px}.coupon-preview-dialog{padding:14px}.print-coupon{grid-template-columns:minmax(0,1fr) 20px 105px}.print-coupon-main{padding:20px 14px}.print-coupon-discount{font-size:36px}.print-coupon-main h2{font-size:19px}.print-coupon-side{padding:10px}.print-coupon-side b{font-size:15px}.print-coupon-code{min-width:0}.coupon-preview-toolbar{align-items:flex-start}.coupon-preview-toolbar>div{flex-wrap:wrap;justify-content:flex-end}}
 @media print{
  @page{size:A5 landscape;margin:8mm}
- html,body,#root,.app,.workspace,.editor{
-  width:100%!important;height:auto!important;min-height:0!important;
-  max-height:none!important;overflow:visible!important;
- }
- body{margin:0!important}
- .app{display:block!important}
- .workspace{display:block!important}
- .editor{display:block!important}
+ html,body{margin:0!important;padding:0!important}
  body *{visibility:hidden!important}
  .coupon-preview-overlay,.coupon-preview-overlay *{visibility:visible!important}
  .coupon-preview-overlay{
-  position:static!important;inset:auto!important;display:block!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:0!important;margin:0!important;background:#fff!important;overflow:visible!important;
+  position:fixed!important;inset:0!important;z-index:2147483647!important;
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  background:#fff!important;
  }
  .coupon-preview-dialog{
-  width:100%!important;height:auto!important;max-height:none!important;
-  overflow:visible!important;padding:0!important;margin:0!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+  position:static!important;width:100%!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;
+  padding:0!important;margin:0!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;background:#fff!important;
  }
  .coupon-preview-toolbar,.coupon-preview-hint{display:none!important}
  .print-coupon{
-  display:grid!important;width:100%!important;height:110mm!important;min-height:110mm!important;
-  max-height:110mm!important;margin:0!important;border-radius:5mm;
-  box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important;
+  display:grid!important;width:100%!important;height:110mm!important;
+  min-height:110mm!important;max-height:110mm!important;margin:0!important;
+  border-radius:5mm;box-shadow:none!important;
+  break-inside:avoid!important;page-break-inside:avoid!important;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
  }
 }

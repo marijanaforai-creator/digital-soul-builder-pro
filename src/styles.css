@@ -240,3 +240,7 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 .template-faq article b{display:block;color:var(--ink);font-size:12px}
 .template-faq article p{margin:8px 0 0;text-align:left}
 @media(max-width:650px){.template-cards{grid-template-columns:1fr}.template-cards article img,.template-image-placeholder{height:170px}}
+
+/* The section picker opens above its trigger so it remains visible in the pages panel. */
+.add-menu{max-height:240px;overflow-y:auto;overscroll-behavior:contain;margin:10px 0 4px}
+.add-menu button{min-height:30px}

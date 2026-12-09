@@ -340,3 +340,42 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 .template-import-pages small{margin-left:auto;color:#9b8c9b;font-size:9px}
 .template-import-preview .template-note{display:block;margin:10px 0 0;font-size:9px;line-height:1.5}
 .template-save:disabled{opacity:.55;cursor:wait}
+
+
+/* Pregled i štampa promotivnog kupona */
+.coupon-card-actions button:first-child{border-color:#d9c6d4;color:#68445f;background:#fbf7fa}
+.coupon-preview-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#211827b8;overflow:auto}
+.coupon-preview-dialog{width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:22px;border:1px solid #e8dce4;border-radius:18px;background:#fffaf5;box-shadow:0 24px 80px #160d1d55}
+.coupon-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;color:#49354f;font-size:14px;font-weight:750}
+.coupon-preview-toolbar>div{display:flex;align-items:center;gap:9px}
+.coupon-preview-toolbar .coupon-secondary{border:1px solid #e4d7df;border-radius:9px;background:#fff;padding:9px 12px;color:#68445f;font-size:11px;font-weight:700;cursor:pointer}
+.print-coupon{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 28px 165px;min-height:280px;overflow:hidden;border:1px solid #e3d4c9;border-radius:16px;background:linear-gradient(125deg,#fffdf8,#f5e9e8);color:#4b3548;box-shadow:0 12px 35px #51374a12}
+.print-coupon-main{padding:30px 32px}
+.print-coupon .coupon-kicker{color:#987b8d}
+.print-coupon-discount{margin:17px 0 8px;color:#702b43;font-size:48px;line-height:1;font-weight:850;letter-spacing:-.06em}
+.print-coupon-discount small{display:block;margin-top:6px;color:#a48a97;font-size:9px;letter-spacing:.2em}
+.print-coupon-main h2{margin:13px 0 7px;color:#463247;font-family:Georgia,serif;font-size:25px}
+.print-coupon-main p{margin:0 0 18px;color:#84737f;font-size:12px;line-height:1.6}
+.print-coupon-code{display:inline-flex;min-width:190px;flex-direction:column;gap:6px;padding:11px 15px;border:1px dashed #9f7d91;border-radius:8px;background:#fffafc}
+.print-coupon-code small{color:#9a8191;font-size:8px;letter-spacing:.16em}
+.print-coupon-code strong{color:#5b3b55;font-size:17px;letter-spacing:.14em}
+.print-coupon-details{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:15px;color:#897987;font-size:9px}
+.print-coupon-perforation{position:relative;display:flex;align-items:center;justify-content:center;border-left:2px dashed #c6aebb;border-right:0}
+.print-coupon-perforation:before,.print-coupon-perforation:after{position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:#fffaf5;content:""}
+.print-coupon-perforation:before{top:-10px}.print-coupon-perforation:after{bottom:-10px}
+.print-coupon-perforation span{position:relative;z-index:1;color:#9a7b90;font-size:18px}
+.print-coupon-side{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px;background:#702b43;color:#fff4ec;text-align:center}
+.print-coupon-side>span{font-size:9px;font-weight:800;letter-spacing:.2em}
+.print-coupon-side b{font-family:Georgia,serif;font-size:19px;font-weight:500;line-height:1.25}
+.print-coupon-side small{color:#e7cfd6;font-size:9px;line-height:1.5}
+.coupon-preview-hint{margin:14px 0 0;color:#978995;font-size:10px;text-align:center}
+@media(max-width:600px){.coupon-preview-overlay{padding:10px}.coupon-preview-dialog{padding:14px}.print-coupon{grid-template-columns:minmax(0,1fr) 20px 105px}.print-coupon-main{padding:20px 14px}.print-coupon-discount{font-size:36px}.print-coupon-main h2{font-size:19px}.print-coupon-side{padding:10px}.print-coupon-side b{font-size:15px}.print-coupon-code{min-width:0}.coupon-preview-toolbar{align-items:flex-start}.coupon-preview-toolbar>div{flex-wrap:wrap;justify-content:flex-end}}
+@media print{
+ @page{size:A5 landscape;margin:10mm}
+ body *{visibility:hidden!important}
+ .coupon-preview-overlay,.coupon-preview-overlay *{visibility:visible!important}
+ .coupon-preview-overlay{position:absolute;inset:0;display:block;padding:0;background:#fff;overflow:visible}
+ .coupon-preview-dialog{width:100%;max-height:none;overflow:visible;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff}
+ .coupon-preview-toolbar,.coupon-preview-hint{display:none!important}
+ .print-coupon{width:100%;min-height:115mm;border-radius:5mm;box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

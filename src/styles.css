@@ -330,3 +330,13 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 @media(max-width:800px){.coupon-module{padding:26px 18px}.coupon-stats{grid-template-columns:1fr}.coupon-top{flex-direction:column}.coupon-form-grid{grid-template-columns:1fr}.coupon-wide{grid-column:auto}.coupon-toolbar{flex-direction:column}.coupon-toolbar select{min-height:40px}.workspace.coupons-mode .editor{width:100%}}
 
 .workspace.coupons-mode{grid-template-columns:194px minmax(0,1fr)}
+
+/* Uvoz gotovih ZIP šablona */
+.template-import-preview{margin:12px 0 16px;padding:13px;border:1px solid #d9c7d9;border-radius:12px;background:linear-gradient(145deg,#fffdf9,#f7f0f6)}
+.template-import-preview h3{margin:8px 0 4px;color:#49354f;font-size:13px}
+.template-import-preview p{margin:0 0 10px;color:#928392;font-size:9px;overflow-wrap:anywhere}
+.template-import-pages{display:grid;gap:7px;margin:10px 0}
+.template-import-pages span{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid #eee4ec;border-radius:7px;background:#fff;color:#654d6a;font-size:10px}
+.template-import-pages small{margin-left:auto;color:#9b8c9b;font-size:9px}
+.template-import-preview .template-note{display:block;margin:10px 0 0;font-size:9px;line-height:1.5}
+.template-save:disabled{opacity:.55;cursor:wait}

@@ -244,3 +244,12 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 /* The section picker opens above its trigger so it remains visible in the pages panel. */
 .add-menu{max-height:240px;overflow-y:auto;overscroll-behavior:contain;margin:10px 0 4px}
 .add-menu button{min-height:30px}
+
+/* Interaktivna Česta pitanja */
+.template-faq details{border:1px solid rgba(80,55,65,.14);border-radius:14px;background:#fffdf9;margin:12px 0;padding:0 20px;box-shadow:0 5px 18px rgba(35,20,30,.045);text-align:left;transition:box-shadow .2s ease,border-color .2s ease}
+.template-faq details[open]{border-color:rgba(126,53,82,.35);box-shadow:0 9px 24px rgba(35,20,30,.08)}
+.template-faq summary{list-style:none;cursor:pointer;position:relative;padding:20px 34px 20px 0;font-weight:700;color:var(--ink,#49313d)}
+.template-faq summary::-webkit-details-marker{display:none}
+.template-faq summary:after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:var(--accent,#8b4560)}
+.template-faq details[open] summary:after{content:'−'}
+.template-faq details p{margin:0;padding:0 34px 20px 0;line-height:1.7;color:#716a70}

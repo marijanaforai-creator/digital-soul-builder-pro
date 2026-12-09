@@ -225,3 +225,18 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 .template-card-actions .outline{flex:1;justify-content:center}
 .template-delete{border:1px solid #ead8d5;border-radius:8px;background:#fff9f7;color:#a15d61;padding:6px 9px;font-size:10px}
 .template-note{font-size:9px;line-height:1.5;margin-top:12px}
+
+
+/* Dodatne sekcije sajta — srpski interfejs */
+.template-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:stretch;text-align:left;gap:14px;margin:28px auto 0;max-width:760px}
+.template-cards article{min-width:0;background:#fffefa;border:1px solid #e9e2d8;border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left}
+.template-cards article p{margin:0;text-align:left;max-width:none}
+.template-cards article strong{font-size:25px;color:var(--ink)}
+.template-cards article button{margin:8px 0 0;border:0;border-radius:20px;background:var(--ink);color:#fff;padding:9px 15px;font-size:10px}
+.template-cards article img{width:100%;height:130px;object-fit:cover;border-radius:8px}
+.template-image-placeholder{width:100%;height:130px;border-radius:8px;background:#f0eee8;color:#929083;display:grid;place-items:center;font-size:11px}
+.template-faq{max-width:680px;margin:24px auto 0;text-align:left;display:grid;gap:10px}
+.template-faq article{padding:16px 18px;border:1px solid #e9e2d8;border-radius:10px;background:#fffefa}
+.template-faq article b{display:block;color:var(--ink);font-size:12px}
+.template-faq article p{margin:8px 0 0;text-align:left}
+@media(max-width:650px){.template-cards{grid-template-columns:1fr}.template-cards article img,.template-image-placeholder{height:170px}}

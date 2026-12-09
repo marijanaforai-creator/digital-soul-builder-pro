@@ -213,3 +213,15 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 /* Backup controls */
 .actions .backup-action{border:1px solid #80658a;background:#ffffff0d;color:#f7ecdc}
 .actions .backup-action:hover{background:#ffffff1b;border-color:#c6a46b}
+
+
+/* Template library */
+.template-save{width:100%;justify-content:center;gap:7px;margin:8px 0 14px}
+.template-card{border:1px solid #e6d9cf;border-radius:12px;background:#fffdf9;padding:9px;margin:9px 0;box-shadow:0 3px 12px #39244208}
+.template-card-preview{min-height:112px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#684a70;text-align:center;padding:12px}
+.template-card-preview b{font-size:12px;color:#49354f}
+.template-card-preview small{font-size:9px;color:#8e7c8e}
+.template-card-actions{display:flex;gap:7px;margin-top:9px}
+.template-card-actions .outline{flex:1;justify-content:center}
+.template-delete{border:1px solid #ead8d5;border-radius:8px;background:#fff9f7;color:#a15d61;padding:6px 9px;font-size:10px}
+.template-note{font-size:9px;line-height:1.5;margin-top:12px}

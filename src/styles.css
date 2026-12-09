@@ -208,3 +208,8 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
   .library .page-tools{padding-left:27px}
   .library .layer-row{flex-wrap:wrap}
 }
+
+
+/* Backup controls */
+.actions .backup-action{border:1px solid #80658a;background:#ffffff0d;color:#f7ecdc}
+.actions .backup-action:hover{background:#ffffff1b;border-color:#c6a46b}

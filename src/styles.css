@@ -398,8 +398,11 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
 }
 
 /* Media biblioteka */
+.workspace.media-mode{grid-template-columns:194px minmax(0,1fr)}
 .workspace.media-mode .library,.workspace.media-mode .properties{display:none}
-.workspace.media-mode .editor{flex:1;width:100%;min-width:0;background:#f7f4f0;overflow:auto}
+.workspace.media-mode .editor{grid-column:2;flex:1;width:100%;min-width:0;background:#f7f4f0;overflow:auto}
+@media(max-width:1200px){.workspace.media-mode{grid-template-columns:175px minmax(0,1fr)}}
+@media(max-width:650px){.workspace.media-mode{grid-template-columns:50px minmax(0,1fr)}}
 .media-manager{width:min(1240px,100%);min-height:100%;margin:0 auto;padding:38px clamp(20px,4vw,54px) 52px;color:#302438}
 .media-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:25px}
 .media-header h1{margin:10px 0 8px;color:#302438;font:700 clamp(26px,3vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-.04em}

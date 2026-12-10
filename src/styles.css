@@ -396,3 +396,33 @@ body,.app{background:var(--ds-cream);color:var(--ds-ink)}
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
  }
 }
+
+/* Media biblioteka */
+.workspace.media-mode .library,.workspace.media-mode .properties{display:none}
+.workspace.media-mode .editor{flex:1;width:100%;min-width:0;background:#f7f4f0;overflow:auto}
+.media-manager{width:min(1240px,100%);min-height:100%;margin:0 auto;padding:38px clamp(20px,4vw,54px) 52px;color:#302438}
+.media-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:25px}
+.media-header h1{margin:10px 0 8px;color:#302438;font:700 clamp(26px,3vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-.04em}
+.media-header p{margin:0;color:#887e86;font-size:13px}
+.media-stats{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px;padding:14px 17px;border:1px solid #ebe3dc;border-radius:12px;background:#fff;color:#8e828c;font-size:11px}
+.media-stats strong{margin-right:5px;color:#39243f;font-size:20px}
+.media-toolbar{display:flex;gap:10px;margin-bottom:22px}
+.media-toolbar .coupon-search{max-width:520px}
+.media-toolbar select,.media-card-info select{border:1px solid #e8dfd8;border-radius:9px;background:#fff;color:#655666;padding:9px 12px;font-size:11px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.media-card{overflow:hidden;min-width:0;border:1px solid #e9e0da;border-radius:14px;background:#fff;box-shadow:0 6px 22px #35243a08}
+.media-thumb{height:160px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#f5eff4,#f8f4ed)}
+.media-thumb img{width:100%;height:100%;object-fit:contain}
+.media-card-info{display:grid;gap:8px;padding:12px}
+.media-card-info strong{overflow:hidden;color:#49354f;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.media-card-info small{color:#9a8d96;font-size:9px}
+.media-card-info select{width:100%;padding:7px 9px}
+.media-card-actions{display:flex;gap:7px}
+.media-card-actions button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #e6d9e5;border-radius:8px;background:#f9f4f8;color:#68445f;padding:8px;font-size:10px;font-weight:700;cursor:pointer}
+.media-card-actions button.media-delete{flex:0 0 34px;border-color:#ead8d5;background:#fff9f7;color:#a15d61}
+.media-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:65px 20px;border:1px dashed #d9cbd6;border-radius:18px;background:#fff}
+.media-empty>div{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#f1e8f1;color:#79577e}
+.media-empty h3{margin:15px 0 5px;color:#46334b;font-size:17px}
+.media-empty p{margin:0 0 17px;color:#92858e;font-size:11px}
+.media-footnote{margin:22px 0 0;color:#a2969f;font-size:9px;line-height:1.6}
+@media(max-width:650px){.media-manager{padding:24px 15px}.media-header{flex-direction:column}.media-stats{align-items:flex-start;flex-direction:column}.media-toolbar{flex-direction:column}.media-toolbar select{min-height:40px}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-thumb{height:125px}}

@@ -8,7 +8,6 @@ export const BLOCK_CATEGORIES = [
 
 export const BLOCK_DEFINITIONS = [
   {
-    {
     type: "aboutEditorial",
     label: "O meni (Editorial)",
     category: "Sekcije",

@@ -33,6 +33,7 @@ export const BLOCK_DEFINITIONS = [
       paddingBottom: 96,
     },
   },
+  {
     type: "hero",
     label: "Hero sekcija",
     category: "Sekcije",

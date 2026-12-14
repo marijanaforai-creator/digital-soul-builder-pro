@@ -169,6 +169,7 @@ export default function App() {
 
   const mediaInputRef = useRef(null);
   const importInputRef = useRef(null);
+  
   const hasHydratedRef = useRef(false);
 
   const activePage = useMemo(() => {
@@ -524,6 +525,16 @@ export default function App() {
     } else {
       setError("Izabrani blok nema polje za sliku — izaberi Hero, Slika ili Video blok.");
     }
+  };
+
+  const removeMediaItem = (mediaId) => {
+    const item = (project.media || []).find((media) => media.id === mediaId);
+    if (!item) return;
+    commitProject((prev) => ({
+      ...prev,
+      media: (prev.media || []).filter((media) => media.id !== mediaId)
+    }));
+    setNotice(`Slika "${item.name}" uklonjena je iz Media biblioteke. Slike koje su već postavljene na stranicama ostaju sačuvane.`);
   };
 
   const handleExportJson = () => {
@@ -1221,6 +1232,7 @@ case "aboutEditorial":
           )}
 
           <div className="panel-section">
+
             <div className="section-title">MEDIA LIBRARY</div>
             <div className="upload-card">
               <div className="upload-icon">
@@ -1245,6 +1257,14 @@ case "aboutEditorial":
                     <img src={m.url} alt={m.name} onClick={() => applyMediaToSelectedBlock(m.url)} />
                     <button type="button" onClick={() => applyMediaToSelectedBlock(m.url)}>
                       Primeni
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeMediaItem(m.id)}
+                      aria-label={`Ukloni ${m.name} iz Media biblioteke`}
+                      title="Ukloni iz Media biblioteke"
+                    >
+                      Ukloni
                     </button>
                   </div>
                 ))}
@@ -1358,7 +1378,7 @@ case "aboutEditorial":
             </div>
           </div>
         </main>
-const [isPreview, setIsPreview] = useState(false);
+
         <aside className="right-panel">
           <div className="inspector-heading">
             <div>
@@ -1474,21 +1494,13 @@ const [isPreview, setIsPreview] = useState(false);
                   value={selectedBlock.style.fontFamily}
                   onChange={(e) => updateSelectedBlockStyle("fontFamily", e.target.value)}
                 >
-                  <option value='"DM Sans", sans-serif'>DM Sans</option>
-                  <option value='"Playfair Display", Georgia, serif'>Playfair Display</option>
                   <option value="'DM Sans', sans-serif">DM Sans</option>
-<option value="'Playfair Display', Georgia, serif">Playfair Display</option>
-<option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
-<option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-<option value="Georgia, serif">Georgia</option>
+                  <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+                  <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
                   <option value="Georgia, serif">Georgia</option>
                 </select>
               </div>
-              <option value="'DM Sans', sans-serif">DM Sans</option>
-<option value="'Playfair Display', Georgia, serif">Playfair Display</option>
-<option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
-<option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-<option value="Georgia, serif">Georgia</option>
 
               <div className="prop-row-2">
                 <div className="prop-group">
@@ -1609,6 +1621,9 @@ const [isPreview, setIsPreview] = useState(false);
             </div>
           )}
         </aside>
+
+
+
       </div>
     </div>
   );

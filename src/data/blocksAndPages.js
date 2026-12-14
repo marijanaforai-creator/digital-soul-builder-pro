@@ -8,7 +8,7 @@ export const BLOCK_CATEGORIES = [
 
 export const BLOCK_DEFINITIONS = [
   {
-    {
+    
     type: "aboutEditorial",
     label: "O meni (Editorial)",
     category: "Sekcije",
@@ -32,8 +32,9 @@ export const BLOCK_DEFINITIONS = [
       buttonTextColor: "#231f20",
       paddingTop: 96,
       paddingBottom: 96,
-    },
+       },
   },
+  {
     type: "hero",
     label: "Hero sekcija",
     category: "Sekcije",

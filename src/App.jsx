@@ -527,6 +527,16 @@ export default function App() {
     }
   };
 
+  const removeMediaItem = (mediaId) => {
+    const item = (project.media || []).find((media) => media.id === mediaId);
+    if (!item) return;
+    commitProject((prev) => ({
+      ...prev,
+      media: (prev.media || []).filter((media) => media.id !== mediaId)
+    }));
+    setNotice(`Slika "${item.name}" uklonjena je iz Media biblioteke. Slike koje su već postavljene na stranicama ostaju sačuvane.`);
+  };
+
   const handleExportJson = () => {
     try {
       const blob = new Blob([JSON.stringify(project, null, 2)], { type: "application/json" });
@@ -1247,6 +1257,14 @@ case "aboutEditorial":
                     <img src={m.url} alt={m.name} onClick={() => applyMediaToSelectedBlock(m.url)} />
                     <button type="button" onClick={() => applyMediaToSelectedBlock(m.url)}>
                       Primeni
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeMediaItem(m.id)}
+                      aria-label={`Ukloni ${m.name} iz Media biblioteke`}
+                      title="Ukloni iz Media biblioteke"
+                    >
+                      Ukloni
                     </button>
                   </div>
                 ))}
